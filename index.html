@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Medical Social Media Posts</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg,#e0f7fa,#f4f4f4);
+}
+
+header {
+    background: #15abb6;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 28px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 30px;
+    gap: 25px;
+}
+
+.column {
+    background: white;
+    width: 280px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    padding: 15px;
+    max-height: 500px;
+    overflow-y: auto;
+    transition: 0.3s;
+}
+
+.column:hover {
+    transform: translateY(-5px);
+}
+
+.column h2 {
+    text-align: center;
+    background: #15abb6;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.column img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.column img:hover {
+    transform: scale(1.05);
+}
+
+/* Zoom Modal */
+#zoomModal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    padding-top: 50px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    text-align: center;
+}
+
+#zoomModal img {
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 10px;
+}
+
+#zoomModal span {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+Medical Social Media Gallery
+</header>
+
+<div class="container">
+
+    <div class="column">
+        <h2>Physician</h2>
+        <img src="medicine1.jpg" onclick="zoomImage(this)">
+        <img src="SOCIAL MEDIA POST Sr. Physicians.jpg" onclick="zoomImage(this)">
+<img src="medicine2.jpg" onclick="zoomImage(this)">
+<img src="medicine2.jpg" onclick="zoomImage(this)">
+<img src="medicine2.jpg" onclick="zoomImage(this)">
+    </div>
+
+    <div class="column">
+        <h2>Pediatric</h2>
+        <img src="pediatric1.jpg" onclick="zoomImage(this)">
+    </div>
+
+    <div class="column">
+        <h2>Gynecology</h2>
+        <img src="gyne1.jpg" onclick="zoomImage(this)">
+    </div>
+
+    <div class="column">
+        <h2>Dental</h2>
+        <img src="dental1.jpg" onclick="zoomImage(this)">
+    </div>
+
+    <div class="column">
+        <h2>Orthopedic</h2>
+        <img src="ortho1.jpg" onclick="zoomImage(this)">
+    </div>
+
+</div>
+
+<div id="zoomModal">
+    <span onclick="closeZoom()">&times;</span>
+    <img id="zoomedImg">
+</div>
+
+<script>
+function zoomImage(img) {
+    document.getElementById("zoomModal").style.display = "block";
+    document.getElementById("zoomedImg").src = img.src;
+}
+
+function closeZoom() {
+    document.getElementById("zoomModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
